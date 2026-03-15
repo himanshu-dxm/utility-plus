@@ -1,0 +1,113 @@
+{
+  "name": "utilities-plus",
+  "displayName": "Utilities+",
+  "description": "A collection of essential developer utilities — Base64, URL encode/decode, JSON↔XML, Binary↔Hex, XSLT compiler, Liquid transformer, and more.",
+  "version": "0.1.0",
+  "publisher": "your-publisher-id",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Formatters"
+  ],
+  "keywords": [
+    "base64",
+    "url-encode",
+    "json-to-xml",
+    "xml-to-json",
+    "xslt",
+    "liquid",
+    "converter",
+    "encoder",
+    "decoder",
+    "utilities",
+    "binary",
+    "hex"
+  ],
+  "icon": "resources/icon.png",
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
+  },
+  "license": "MIT",
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "utilitiesPlus",
+          "title": "Utilities+",
+          "icon": "resources/icons/utilities-plus.svg"
+        }
+      ]
+    },
+    "views": {
+      "utilitiesPlus": [
+        {
+          "id": "utilitiesPlus.toolList",
+          "name": "Tools",
+          "type": "tree"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "utilities-plus.openBase64",
+        "title": "Open Base64 Encoder/Decoder",
+        "category": "Utilities+"
+      },
+      {
+        "command": "utilities-plus.openUrl",
+        "title": "Open URL Encoder/Decoder",
+        "category": "Utilities+"
+      },
+      {
+        "command": "utilities-plus.openUrlParser",
+        "title": "Open URL Parser",
+        "category": "Utilities+"
+      },
+      {
+        "command": "utilities-plus.openBinaryHex",
+        "title": "Open Binary ↔ Hex Converter",
+        "category": "Utilities+"
+      },
+      {
+        "command": "utilities-plus.openJsonXml",
+        "title": "Open JSON ↔ XML Converter",
+        "category": "Utilities+"
+      },
+      {
+        "command": "utilities-plus.openXslt",
+        "title": "Open XSLT Compiler",
+        "category": "Utilities+"
+      },
+      {
+        "command": "utilities-plus.openLiquid",
+        "title": "Open Liquid Transformer",
+        "category": "Utilities+"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "build": "node esbuild.config.js",
+    "watch:esbuild": "node esbuild.config.js --watch",
+    "package": "vsce package",
+    "lint": "eslint src --ext ts"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.5.5",
+    "liquidjs": "^10.25.0",
+    "xslt-processor": "^5.0.4"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "@types/vscode": "^1.110.0",
+    "@vscode/vsce": "^3.7.1",
+    "esbuild": "^0.27.4",
+    "typescript": "^5.9.3"
+  }
+}

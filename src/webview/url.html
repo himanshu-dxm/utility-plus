@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src {{cspSource}} 'unsafe-inline'; script-src 'nonce-{{nonce}}';" />
+  <link rel="stylesheet" href="{{cssUri}}" />
+  <title>URL Encode/Decode</title>
+</head>
+<body>
+  <div class="tool-container">
+    <div class="tool-header">
+      <h1>URL Encode / Decode</h1>
+      <p>Encode or decode URL components or full URLs.</p>
+    </div>
+
+    <div class="input-section">
+      <div class="section-label">
+        <span>Input</span>
+        <div class="mode-toggle">
+          <input type="radio" name="urlMode" id="mode-component" value="component" checked />
+          <label for="mode-component" class="active" onclick="setMode(this, 'component')">Component</label>
+          <input type="radio" name="urlMode" id="mode-full" value="full" />
+          <label for="mode-full" onclick="setMode(this, 'full')">Full URL</label>
+        </div>
+      </div>
+      <textarea id="input" placeholder="Enter text to URL-encode or an encoded string to decode..."></textarea>
+    </div>
+
+    <div class="button-row">
+      <button onclick="doEncode()">Encode →</button>
+      <button onclick="doDecode()">← Decode</button>
+      <button class="secondary" onclick="clearAll()">Clear</button>
+    </div>
+
+    <div class="error-message" id="error-message"></div>
+
+    <div class="output-section">
+      <div class="section-label">
+        <span>Output</span>
+        <button class="small secondary" onclick="copyOutput()">📋 Copy</button>
+      </div>
+      <textarea id="output" readonly placeholder="Result will appear here..."></textarea>
+    </div>
+  </div>
+
+  <script nonce="{{nonce}}" src="{{scriptUri}}"></script>
+  <script nonce="{{nonce}}">
+    function setMode(el, mode) {
+      document.querySelectorAll('.mode-toggle label').forEach(l => l.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function doEncode() {
+      const input = document.getElementById('input').value;
+      if (!input) return;
+      const mode = getSelectedMode('urlMode');
+      sendToExtension('encode', { input, mode });
+    }
+
+    function doDecode() {
+      const input = document.getElementById('input').value;
+      if (!input) return;
+      const mode = getSelectedMode('urlMode');
+      sendToExtension('decode', { input, mode });
+    }
+  </script>
+</body>
+</html>

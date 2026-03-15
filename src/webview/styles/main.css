@@ -1,0 +1,282 @@
+/* ========================================
+   Utilities+ — Theme-aware webview styles
+   Uses VS Code CSS custom properties
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--vscode-font-family, -apple-system, BlinkMacSystemFont, sans-serif);
+  font-size: var(--vscode-font-size, 13px);
+  color: var(--vscode-foreground);
+  background-color: var(--vscode-editor-background);
+  padding: 16px 24px;
+  line-height: 1.5;
+}
+
+/* ---- Layout ---- */
+.tool-container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.tool-header {
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--vscode-panel-border, rgba(128,128,128,0.35));
+  padding-bottom: 12px;
+}
+
+.tool-header h1 {
+  font-size: 1.4em;
+  font-weight: 600;
+  color: var(--vscode-foreground);
+  margin-bottom: 4px;
+}
+
+.tool-header p {
+  color: var(--vscode-descriptionForeground, rgba(204,204,204,0.7));
+  font-size: 0.9em;
+}
+
+/* ---- Sections ---- */
+.input-section,
+.output-section {
+  margin-bottom: 16px;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 0.85em;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--vscode-foreground);
+}
+
+/* ---- Textarea ---- */
+textarea {
+  width: 100%;
+  min-height: 140px;
+  padding: 10px 12px;
+  font-family: var(--vscode-editor-font-family, 'Cascadia Code', 'Fira Code', 'Consolas', monospace);
+  font-size: var(--vscode-editor-font-size, 13px);
+  color: var(--vscode-input-foreground, var(--vscode-foreground));
+  background-color: var(--vscode-input-background, rgba(255,255,255,0.05));
+  border: 1px solid var(--vscode-input-border, rgba(128,128,128,0.4));
+  border-radius: 4px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+textarea:focus {
+  border-color: var(--vscode-focusBorder, #007acc);
+}
+
+textarea[readonly] {
+  background-color: var(--vscode-editor-background);
+  opacity: 0.9;
+}
+
+/* ---- Buttons ---- */
+.button-row {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size, 13px);
+  color: var(--vscode-button-foreground, #fff);
+  background-color: var(--vscode-button-background, #0e639c);
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.15s;
+}
+
+button:hover {
+  background-color: var(--vscode-button-hoverBackground, #1177bb);
+}
+
+button:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: 2px;
+}
+
+button.secondary {
+  color: var(--vscode-button-secondaryForeground, var(--vscode-foreground));
+  background-color: var(--vscode-button-secondaryBackground, rgba(128,128,128,0.2));
+}
+
+button.secondary:hover {
+  background-color: var(--vscode-button-secondaryHoverBackground, rgba(128,128,128,0.3));
+}
+
+button.small {
+  padding: 3px 8px;
+  font-size: 0.85em;
+}
+
+/* ---- Select / Dropdown ---- */
+select {
+  padding: 5px 10px;
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size, 13px);
+  color: var(--vscode-dropdown-foreground, var(--vscode-foreground));
+  background-color: var(--vscode-dropdown-background, var(--vscode-input-background));
+  border: 1px solid var(--vscode-dropdown-border, var(--vscode-input-border, rgba(128,128,128,0.4)));
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+}
+
+select:focus {
+  border-color: var(--vscode-focusBorder);
+}
+
+/* ---- File Upload ---- */
+.file-upload-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  font-size: 0.85em;
+  color: var(--vscode-button-secondaryForeground, var(--vscode-foreground));
+  background-color: var(--vscode-button-secondaryBackground, rgba(128,128,128,0.2));
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.file-upload-label:hover {
+  background-color: var(--vscode-button-secondaryHoverBackground, rgba(128,128,128,0.3));
+}
+
+input[type="file"] {
+  display: none;
+}
+
+/* ---- Error display ---- */
+.error-message {
+  display: none;
+  padding: 8px 12px;
+  margin-top: 8px;
+  color: var(--vscode-errorForeground, #f48771);
+  background-color: var(--vscode-inputValidation-errorBackground, rgba(255,0,0,0.1));
+  border: 1px solid var(--vscode-inputValidation-errorBorder, rgba(255,0,0,0.4));
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.error-message.visible {
+  display: block;
+}
+
+/* ---- Success toast ---- */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 8px 16px;
+  background-color: var(--vscode-notificationsInfoIcon-foreground, #75beff);
+  color: #fff;
+  border-radius: 4px;
+  font-size: 0.85em;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---- Parsed URL table ---- */
+.parsed-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+.parsed-table th,
+.parsed-table td {
+  text-align: left;
+  padding: 6px 10px;
+  border: 1px solid var(--vscode-panel-border, rgba(128,128,128,0.35));
+  font-size: 0.9em;
+}
+
+.parsed-table th {
+  background-color: var(--vscode-editor-inactiveSelectionBackground, rgba(128,128,128,0.15));
+  font-weight: 600;
+  white-space: nowrap;
+  width: 120px;
+}
+
+.parsed-table td {
+  word-break: break-all;
+  font-family: var(--vscode-editor-font-family, monospace);
+}
+
+/* ---- Dual input layout (XSLT / Liquid) ---- */
+.dual-input {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .dual-input {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Mode toggle pills ---- */
+.mode-toggle {
+  display: inline-flex;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--vscode-input-border, rgba(128,128,128,0.4));
+}
+
+.mode-toggle label {
+  padding: 4px 14px;
+  font-size: 0.85em;
+  cursor: pointer;
+  color: var(--vscode-foreground);
+  background-color: transparent;
+  border-right: 1px solid var(--vscode-input-border, rgba(128,128,128,0.4));
+  transition: background-color 0.15s;
+}
+
+.mode-toggle label:last-child {
+  border-right: none;
+}
+
+.mode-toggle input[type="radio"] {
+  display: none;
+}
+
+.mode-toggle input[type="radio"]:checked + label,
+.mode-toggle label.active {
+  background-color: var(--vscode-button-background, #0e639c);
+  color: var(--vscode-button-foreground, #fff);
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src {{cspSource}} 'unsafe-inline'; script-src 'nonce-{{nonce}}';" />
+  <link rel="stylesheet" href="{{cssUri}}" />
+  <title>URL Parser</title>
+</head>
+<body>
+  <div class="tool-container">
+    <div class="tool-header">
+      <h1>URL Parser</h1>
+      <p>Parse a URL into its components — protocol, host, port, path, query parameters, and hash.</p>
+    </div>
+
+    <div class="input-section">
+      <div class="section-label"><span>URL</span></div>
+      <textarea id="input" style="min-height: 60px;" placeholder="https://example.com:8080/path?key=value&foo=bar#section"></textarea>
+    </div>
+
+    <div class="button-row">
+      <button onclick="doParse()">Parse URL</button>
+      <button class="secondary" onclick="clearAll()">Clear</button>
+    </div>
+
+    <div class="error-message" id="error-message"></div>
+
+    <div class="output-section">
+      <div class="section-label"><span>Parsed Result</span></div>
+      <div id="parsed-result" style="min-height: 100px;">
+        <p style="color: var(--vscode-descriptionForeground); font-style: italic;">Enter a URL and click Parse.</p>
+      </div>
+    </div>
+  </div>
+
+  <script nonce="{{nonce}}" src="{{scriptUri}}"></script>
+  <script nonce="{{nonce}}">
+    function doParse() {
+      const input = document.getElementById('input').value.trim();
+      if (!input) return;
+      sendToExtension('parse', { input });
+    }
+
+    function clearAll() {
+      document.getElementById('input').value = '';
+      document.getElementById('parsed-result').innerHTML =
+        '<p style="color: var(--vscode-descriptionForeground); font-style: italic;">Enter a URL and click Parse.</p>';
+      document.getElementById('error-message').classList.remove('visible');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.vscode-test/
+node_modules/
+src/
+out/
+!dist/
+tsconfig.json
+esbuild.config.js
+.eslintrc.json
+*.map
+**/*.ts

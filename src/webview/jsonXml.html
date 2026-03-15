@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src {{cspSource}} 'unsafe-inline'; script-src 'nonce-{{nonce}}';" />
+  <link rel="stylesheet" href="{{cssUri}}" />
+  <title>JSON ↔ XML Converter</title>
+</head>
+<body>
+  <div class="tool-container">
+    <div class="tool-header">
+      <h1>JSON ↔ XML Converter</h1>
+      <p>Convert between JSON and XML. Auto-detects input format or choose a direction manually.</p>
+    </div>
+
+    <div class="input-section">
+      <div class="section-label">
+        <span>Input</span>
+        <label class="file-upload-label">
+          📁 Upload File
+          <input type="file" id="file-input" data-target="input" accept=".json,.xml,.txt" />
+        </label>
+      </div>
+      <textarea id="input" placeholder='Paste JSON or XML here...\n\nExample JSON:\n{"user": {"name": "John", "age": 30}}\n\nExample XML:\n<user><name>John</name><age>30</age></user>'></textarea>
+    </div>
+
+    <div class="button-row">
+      <button onclick="doAuto()">Auto Convert</button>
+      <button onclick="doJsonToXml()">JSON → XML</button>
+      <button onclick="doXmlToJson()">XML → JSON</button>
+      <button class="secondary" onclick="clearAll()">Clear</button>
+    </div>
+
+    <div class="error-message" id="error-message"></div>
+
+    <div class="output-section">
+      <div class="section-label">
+        <span>Output</span>
+        <button class="small secondary" onclick="copyOutput()">📋 Copy</button>
+      </div>
+      <textarea id="output" readonly placeholder="Converted result will appear here..."></textarea>
+    </div>
+  </div>
+
+  <script nonce="{{nonce}}" src="{{scriptUri}}"></script>
+  <script nonce="{{nonce}}">
+    function doAuto() {
+      const input = document.getElementById('input').value;
+      if (!input) return;
+      sendToExtension('autoConvert', { input });
+    }
+
+    function doJsonToXml() {
+      const input = document.getElementById('input').value;
+      if (!input) return;
+      sendToExtension('jsonToXml', { input });
+    }
+
+    function doXmlToJson() {
+      const input = document.getElementById('input').value;
+      if (!input) return;
+      sendToExtension('xmlToJson', { input });
+    }
+  </script>
+</body>
+</html>

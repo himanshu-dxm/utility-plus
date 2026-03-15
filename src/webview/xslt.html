@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src {{cspSource}} 'unsafe-inline'; script-src 'nonce-{{nonce}}';" />
+  <link rel="stylesheet" href="{{cssUri}}" />
+  <title>XSLT Compiler</title>
+</head>
+<body>
+  <div class="tool-container">
+    <div class="tool-header">
+      <h1>XSLT Compiler</h1>
+      <p>Paste or upload an XSLT stylesheet and XML input to transform.</p>
+    </div>
+
+    <div class="dual-input">
+      <div class="input-section">
+        <div class="section-label">
+          <span>XSLT Stylesheet</span>
+          <label class="file-upload-label">
+            📁 Upload
+            <input type="file" id="xslt-file" data-target="input-xslt" accept=".xslt,.xsl,.xml,.txt" />
+          </label>
+        </div>
+        <textarea id="input-xslt" placeholder='<?xml version="1.0"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+  <xsl:template match="/">
+    ...
+  </xsl:template>
+</xsl:stylesheet>'></textarea>
+      </div>
+
+      <div class="input-section">
+        <div class="section-label">
+          <span>XML Input</span>
+          <label class="file-upload-label">
+            📁 Upload
+            <input type="file" id="xml-file" data-target="input-xml" accept=".xml,.txt" />
+          </label>
+        </div>
+        <textarea id="input-xml" placeholder='<?xml version="1.0"?>
+<catalog>
+  <book>
+    <title>Example</title>
+    <author>Author</author>
+  </book>
+</catalog>'></textarea>
+      </div>
+    </div>
+
+    <div class="button-row">
+      <button onclick="doTransform()">Transform</button>
+      <button class="secondary" onclick="clearXslt()">Clear</button>
+    </div>
+
+    <div class="error-message" id="error-message"></div>
+
+    <div class="output-section">
+      <div class="section-label">
+        <span>Output</span>
+        <button class="small secondary" onclick="copyOutput()">📋 Copy</button>
+      </div>
+      <textarea id="output" readonly placeholder="Transformation result will appear here..."></textarea>
+    </div>
+  </div>
+
+  <script nonce="{{nonce}}" src="{{scriptUri}}"></script>
+  <script nonce="{{nonce}}">
+    function doTransform() {
+      const xslt = document.getElementById('input-xslt').value;
+      const xml = document.getElementById('input-xml').value;
+      if (!xslt || !xml) {
+        document.getElementById('error-message').textContent = 'Both XSLT and XML inputs are required.';
+        document.getElementById('error-message').classList.add('visible');
+        return;
+      }
+      sendToExtension('transform', { xslt, xml });
+    }
+
+    function clearXslt() {
+      document.getElementById('input-xslt').value = '';
+      document.getElementById('input-xml').value = '';
+      document.getElementById('output').value = '';
+      document.getElementById('error-message').classList.remove('visible');
+    }
+  </script>
+</body>
+</html>

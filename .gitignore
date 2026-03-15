@@ -1,0 +1,44 @@
+# Node
+node_modules/
+
+# Build / output
+dist/
+out/
+build/
+
+# TypeScript
+*.tsbuildinfo
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Tests / coverage
+coverage/
+.vscode-test/
+
+# Extension package
+*.vsix
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Caches / tool files
+.eslintcache
+.nyc_output/
+.cache/
+.idea/
+.vs/
+
+# Misc
+*.tgz
